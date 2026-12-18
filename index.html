@@ -400,6 +400,61 @@ main { min-width: 0; outline: none; }
 .ai-send:hover { opacity: .86; }
 .ai-send:active { transform: scale(.96); }
 .ai-send .svg-icon { width: 17px; height: 17px; }
+.ai-send:disabled, .chip:disabled { opacity: .42; cursor: not-allowed; }
+
+/* ---------- AI BYOK settings & chat states ---------- */
+.drawer-tools { margin-left: auto; display: flex; align-items: center; gap: 7px; flex: none; }
+.drawer-tools .drawer-close { margin-left: 0; }
+.drawer-icon-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink-2); transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
+.drawer-icon-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.drawer-icon-btn .svg-icon { width: 16px; height: 16px; }
+.drawer-icon-btn.has-key { border-color: var(--ok); color: var(--ok); }
+.ai-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 14px; }
+.ai-mode { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-sans); font-size: 10px; letter-spacing: .08em; color: var(--muted); min-width: 0; }
+.ai-mode i { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex: none; }
+.ai-mode.is-live i { background: var(--ok); }
+.ai-mode.is-busy i { background: var(--accent); animation: aiPulse 1s ease-in-out infinite; }
+@keyframes aiPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+.ai-clear { flex: none; font-family: var(--font-sans); font-size: 10.5px; letter-spacing: .03em; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
+.ai-clear:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.msg .llm-text { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; line-height: 1.92; font-size: .94rem; }
+.msg.assistant.is-streaming { border-color: var(--line-strong); }
+.msg.assistant.is-error { border-color: var(--accent); background: var(--accent-soft); }
+.inline-copy + .inline-copy { margin-left: 6px; }
+.msg .inline-copy { display: inline-flex; }
+
+body.modal-open { overflow: hidden; }
+.modal { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 20px; background: rgba(12, 9, 6, .52); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.modal-card { width: min(520px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); animation: modalIn .22s ease both; }
+@keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+.modal-head { display: flex; align-items: flex-start; gap: 14px; padding: 20px 22px 16px; border-bottom: 1px solid var(--line); }
+.modal-head .drawer-close { margin-left: auto; }
+.modal-title { font-family: var(--font-serif); font-size: 1.34rem; font-weight: 700; line-height: 1.35; }
+.modal-body { padding: 16px 22px 6px; display: flex; flex-direction: column; gap: 15px; }
+.modal-note { font-family: var(--font-sans); font-size: 11px; line-height: 1.8; color: var(--gold-deep); background: var(--note-bg); border: 1px solid var(--note-line); border-radius: 6px; padding: 9px 11px; margin: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--ink-2); }
+.field input { width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); color: var(--ink); font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 12.5px; line-height: 1.4; outline: none; transition: border-color .2s ease; }
+.field input:focus { border-color: var(--accent); }
+.field input::placeholder { color: var(--muted); opacity: .7; }
+.field-help { font-family: var(--font-sans); font-size: 10.5px; line-height: 1.7; color: var(--muted); letter-spacing: .01em; }
+.field-help code { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 10.5px; padding: 1px 4px; border-radius: 3px; background: var(--accent-soft); color: var(--ink-2); }
+.key-row { display: flex; gap: 8px; }
+.key-row input { flex: 1; min-width: 0; }
+.field-mini { flex: none; height: 40px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px; font-family: var(--font-sans); font-size: 11.5px; color: var(--ink-2); background: var(--bg); transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
+.field-mini:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.preset-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-family: var(--font-sans); font-size: 10.5px; color: var(--muted); }
+.preset-btn { font-family: var(--font-sans); font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
+.preset-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.modal-status { min-height: 18px; font-family: var(--font-sans); font-size: 11.5px; line-height: 1.7; color: var(--accent); }
+.modal-foot { display: flex; align-items: center; gap: 8px; padding: 12px 22px 20px; border-top: 1px solid var(--line); margin-top: 8px; }
+.modal-foot .spacer { flex: 1; }
+.btn-ghost { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong); font-family: var(--font-sans); font-size: 12px; letter-spacing: .03em; color: var(--ink-2); background: transparent; transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.btn-ghost.danger { color: var(--muted); border-style: dashed; }
+.btn-ghost.danger:hover { color: var(--accent); border-color: var(--accent); }
+.btn-solid { padding: 8px 17px; border-radius: 999px; background: var(--ink); color: var(--bg); font-family: var(--font-sans); font-size: 12px; letter-spacing: .03em; transition: background-color .2s ease, color .2s ease; }
+.btn-solid:hover { background: var(--accent); color: var(--on-accent); }
 
 /* ---------- toast & states ---------- */
 .toast {
@@ -480,6 +535,11 @@ main { min-width: 0; outline: none; }
   .drawer-head { padding: 18px 18px 14px; }
   .ai-form { padding: 10px 14px 12px; }
   .ai-hint { padding: 0 18px 8px; }
+  .modal { padding: 10px; }
+  .modal-head { padding: 17px 17px 13px; }
+  .modal-body { padding: 14px 17px 4px; gap: 13px; }
+  .modal-foot { padding: 10px 17px 16px; flex-wrap: wrap; }
+  .modal-foot .spacer { flex: 1; }
   .pager-sub { font-size: 9.5px; }
   .cover-kicker .dot { display: none; }
 }
@@ -491,7 +551,7 @@ main { min-width: 0; outline: none; }
 /* ---------- print ---------- */
 @media print {
   body { background: #fff !important; color: #111; font-size: 12pt; }
-  .masthead, .rail, .progress-track, .scrim, .drawer, .toast, .offline-strip, .cover-actions, .quote-actions, .pager, .daily-hint .hint-icon, .colophon-mode { display: none !important; }
+  .masthead, .rail, .progress-track, .scrim, .drawer, .toast, .modal, .offline-strip, .cover-actions, .quote-actions, .pager, .daily-hint .hint-icon, .colophon-mode { display: none !important; }
   .shell { display: block; max-width: none; padding: 0; }
   .cover { padding-top: 0; }
   .section { margin-top: 34px; }
@@ -574,12 +634,21 @@ main { min-width: 0; outline: none; }
 <aside class="drawer" id="aiDrawer" aria-label="与 AI 思想对话" aria-hidden="true">
   <div class="drawer-head">
     <div><div class="drawer-eyebrow">Thinking Room</div><h2 class="drawer-title">与 AI 思想对话</h2></div>
-    <button class="drawer-close" type="button" data-close-drawer aria-label="关闭对话抽屉">
-      <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
+    <div class="drawer-tools">
+      <button class="drawer-icon-btn" id="aiSettingsBtn" type="button" aria-label="打开 API 设置" title="API 设置（BYOK）">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.2 14.6a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.1a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.1a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.1a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.1a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      </button>
+      <button class="drawer-close" type="button" data-close-drawer aria-label="关闭对话抽屉">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
   </div>
   <div class="drawer-body" id="aiBody">
     <div class="ai-context" id="aiContext"></div>
+    <div class="ai-tools">
+      <span class="ai-mode" id="aiModePill"><i aria-hidden="true"></i><span id="aiModeText">离线导读</span></span>
+      <button class="ai-clear" id="aiClearBtn" type="button" title="清空当前文章的对话历史">清空对话</button>
+    </div>
     <div class="chat" id="aiChat" aria-live="polite"></div>
     <div class="ai-chips" id="aiChips">
       <button class="chip" type="button" data-ai-chip="contrarian">最反常识的判断是什么？</button>
@@ -589,7 +658,7 @@ main { min-width: 0; outline: none; }
     </div>
     <div class="ai-copybar"><button class="ai-copy-context" type="button" id="aiCopyContext">复制全文研讨上下文</button></div>
   </div>
-  <div class="ai-hint">离线导读：回应由简报字段结构化生成；开放式提问会整理为研讨提示词，不伪造模型回答。</div>
+  <div class="ai-hint" id="aiHint">离线导读：回应由简报字段结构化生成，不伪造模型回答。点击右上角 ⚙ 填写 API Base URL、模型与 Key 后，即可直接多轮对话。</div>
   <div class="ai-form">
     <textarea id="aiInput" rows="1" placeholder="向这篇思想提一个问题…" aria-label="输入你的问题"></textarea>
     <button class="ai-send" type="button" id="aiSend" aria-label="发送问题">
@@ -597,6 +666,50 @@ main { min-width: 0; outline: none; }
     </button>
   </div>
 </aside>
+
+<!-- BYOK 设置弹窗：仅写入浏览器 localStorage，不进入源码或仓库 -->
+<div class="modal" id="aiSettingsModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="aiSettingsTitle">
+    <div class="modal-head">
+      <div><div class="drawer-eyebrow">Bring Your Own Key</div><h2 class="modal-title" id="aiSettingsTitle">模型连接设置</h2></div>
+      <button class="drawer-close" id="aiSettingsClose" type="button" aria-label="关闭设置">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-note">以下参数只保存在本机浏览器的 localStorage，不会写入页面源码、不会随简报提交到 GitHub。Key 仅在你提问时由浏览器直接发往下方填写的服务地址。</p>
+      <div class="field">
+        <label class="field-label" for="aiBaseUrl">API Base URL</label>
+        <input id="aiBaseUrl" type="url" inputmode="url" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="https://api.deepseek.com/v1">
+        <span class="field-help">兼容 OpenAI Chat Completions 格式；程序会自动拼接 <code>/chat/completions</code>，也可直接填完整端点。</span>
+      </div>
+      <div class="field">
+        <label class="field-label" for="aiModel">Model</label>
+        <input id="aiModel" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="deepseek-chat">
+      </div>
+      <div class="field">
+        <label class="field-label" for="aiApiKey">API Key</label>
+        <div class="key-row">
+          <input id="aiApiKey" type="password" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="sk-…（仅保存在本机浏览器）">
+          <button class="field-mini" id="aiKeyToggle" type="button" aria-pressed="false" aria-label="显示 API Key">显示</button>
+        </div>
+        <span class="field-help">密码框输入。公共电脑使用后请点左下角「清空 Key」，或离开前在设置中清除。</span>
+      </div>
+      <div class="preset-row">
+        <span>快速填入预设：</span>
+        <button class="preset-btn" type="button" data-ai-preset="deepseek" data-base="https://api.deepseek.com/v1" data-model="deepseek-chat">DeepSeek</button>
+        <button class="preset-btn" type="button" data-ai-preset="openai" data-base="https://api.openai.com/v1" data-model="gpt-4o-mini">OpenAI</button>
+      </div>
+      <div class="modal-status" id="aiSettingsStatus" role="status" aria-live="polite"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost danger" id="aiClearKey" type="button">清空 Key</button>
+      <span class="spacer"></span>
+      <button class="btn-ghost" id="aiSettingsCancel" type="button">取消</button>
+      <button class="btn-solid" id="aiSettingsSave" type="button">保存设置</button>
+    </div>
+  </div>
+</div>
 
 <script src="data/articles.js"></script>
 <script>
@@ -625,7 +738,10 @@ main { min-width: 0; outline: none; }
   var library = loadStore(KEYS.library, []);
   if (!Array.isArray(library)) library = [];
   library = library.filter(function (x) { return x && typeof x === 'object' && x.id; });
-  var aiState = { forId: null, lastPrompt: '' };
+  var aiState = { forId: null, lastPrompt: '', messages: [], pending: false, controller: null, reqSeq: 0 };
+  var AI_SETTINGS_KEY = 'distill.ai.settings.v1';
+  var AI_DEFAULTS = { baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat' };
+  var aiSettings = loadAiSettings();
   var scrollSpySections = [];
   var scrollTicking = false;
   var toastTimer = 0;
@@ -1108,6 +1224,8 @@ main { min-width: 0; outline: none; }
   }
   function onKeydown(e) {
     if (e.key === 'Escape') {
+      var modal = $('#aiSettingsModal');
+      if (modal && !modal.hidden) { e.preventDefault(); closeSettings(true); return; }
       if (state.drawer) { e.preventDefault(); closeDrawers(); }
       return;
     }
@@ -1304,39 +1422,201 @@ main { min-width: 0; outline: none; }
     lastFocusEl = null;
   }
 
-  /* ---------- AI thinking drawer (offline, transparent) ---------- */
-  function addMessage(role, content) {
+  /* ---------- AI thinking drawer: BYOK direct chat + offline fallback ---------- */
+  function loadAiSettings() {
+    var raw = loadStore(AI_SETTINGS_KEY, null);
+    var s = raw && typeof raw === 'object' ? raw : {};
+    var baseUrl = typeof s.baseUrl === 'string' && s.baseUrl.trim() ? cleanBaseUrl(s.baseUrl) : AI_DEFAULTS.baseUrl;
+    var model = typeof s.model === 'string' && s.model.trim() ? s.model.trim() : AI_DEFAULTS.model;
+    var apiKey = typeof s.apiKey === 'string' ? s.apiKey.trim() : '';
+    return { baseUrl: baseUrl, model: model, apiKey: apiKey };
+  }
+  function cleanBaseUrl(value) {
+    return String(value || '').trim().replace(/\/+$/, '');
+  }
+  function hasApiKey() {
+    return !!(aiSettings.apiKey && String(aiSettings.apiKey).trim());
+  }
+  function persistAiSettings() {
+    try {
+      localStorage.setItem(AI_SETTINGS_KEY, JSON.stringify(aiSettings));
+      return true;
+    } catch (e) { return false; }
+  }
+  function aiEndpoint(baseUrl) {
+    var b = cleanBaseUrl(baseUrl);
+    if (!b) return '';
+    if (/\/chat\/completions$/i.test(b)) return b;
+    return b + '/chat/completions';
+  }
+  function updateAiModeUi() {
+    var pill = $('#aiModePill'), txt = $('#aiModeText'), hint = $('#aiHint'), gear = $('#aiSettingsBtn');
+    if (pill && txt) {
+      pill.classList.toggle('is-live', hasApiKey());
+      pill.classList.toggle('is-busy', !!aiState.pending);
+      txt.textContent = aiState.pending
+        ? '正在生成回应…'
+        : (hasApiKey() ? 'BYOK 直连 · ' + (aiSettings.model || '模型') : '离线导读');
+    }
+    if (hint) {
+      hint.textContent = hasApiKey()
+        ? 'BYOK 直连：提问由浏览器直接发往你在设置中填写的 API 地址；Key 只存在本机浏览器 localStorage，不会写入源码或 Git 仓库。回答由模型生成，关键事实请自行复核。'
+        : '离线导读：回应由简报字段结构化生成，不伪造模型回答。点击右上角 ⚙ 填写 API Base URL、模型与 Key 后，即可直接多轮对话。';
+    }
+    if (gear) {
+      gear.classList.toggle('has-key', hasApiKey());
+      gear.title = hasApiKey() ? 'API 设置（已配置 Key · ' + (aiSettings.model || '') + '）' : 'API 设置（未配置 Key）';
+    }
+  }
+  function addMessage(role, content, extraClass) {
     var chat = $('#aiChat');
     if (!chat) return null;
     var div = document.createElement('div');
-    div.className = 'msg ' + role;
+    div.className = 'msg ' + role + (extraClass ? ' ' + extraClass : '');
     if (role === 'user') div.textContent = content;
     else div.innerHTML = content;
     chat.appendChild(div);
-    var scroller = chat.parentElement;
-    if (scroller) scroller.scrollTop = scroller.scrollHeight;
+    scrollAiBottom();
     return div;
   }
+  function scrollAiBottom() {
+    var body = $('#aiBody');
+    if (body) body.scrollTop = body.scrollHeight;
+  }
+  function greetingHtml(a) {
+    if (hasApiKey()) {
+      return '<span class="msg-kicker">Thinking Partner · BYOK 直连</span>' +
+        '<p>已连接 <strong>' + esc(aiSettings.model || '模型') + '</strong>。我会围绕《' + esc(a.title || '') + '》与你多轮讨论；可以点选下方快捷追问，也可以直接提出任何自由问题。</p>' +
+        '<p class="msg-note">请求由浏览器直接发往你填写的 Base URL，Key 仅保存在本机浏览器 localStorage。回答由模型实时生成，涉及事实与数据请回到简报或原文核对。</p>';
+    }
+    return '<span class="msg-kicker">Thinking Partner · 离线导读</span>' +
+      '<p>已就绪。这篇简报的核心命题是：' + esc(a.subtitle || a.title || '') + '。</p>' +
+      '<p class="msg-note">当前未配置 API Key：快捷追问由简报字段结构化回应，自由提问会生成可复制的研讨提示词。点击右上角 ⚙ 填写 Key 后，可直接调用模型多轮对话。</p>';
+  }
   function resetAiChat() {
+    cancelAiRequest();
     var a = current();
     if (!a) return;
     aiState.forId = a.id;
     aiState.lastPrompt = '';
+    aiState.messages = [];
     var ctx = $('#aiContext');
     if (ctx) ctx.innerHTML = '<strong>当前研讨文本</strong>' + esc(a.title || '') + ' · ' + esc(a.date || '');
     var chat = $('#aiChat');
-    if (!chat) return;
-    chat.innerHTML = '';
-    addMessage('assistant',
-      '<span class="msg-kicker">Thinking Partner · 导读</span>' +
-      '<p>已就绪。这篇简报的核心命题是：' + esc(a.subtitle || a.title || '') + '。</p>' +
-      '<p class="msg-note">你可以点选下方的导读取向，或在输入框提出自己的问题。</p>');
+    if (chat) {
+      chat.innerHTML = '';
+      addMessage('assistant', greetingHtml(a));
+    }
+    updateAiModeUi();
   }
   function ensureAiChat() {
     var a = current();
     if (!a) return;
     var chat = $('#aiChat');
     if (aiState.forId !== a.id || !chat || !chat.children.length) resetAiChat();
+    else updateAiModeUi();
+  }
+  function setKeyVisibility(show) {
+    var input = $('#aiApiKey'), btn = $('#aiKeyToggle');
+    if (!input || !btn) return;
+    input.type = show ? 'text' : 'password';
+    btn.textContent = show ? '隐藏' : '显示';
+    btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+    btn.setAttribute('aria-label', show ? '隐藏 API Key' : '显示 API Key');
+  }
+  function openSettings() {
+    var modal = $('#aiSettingsModal');
+    if (!modal) return;
+    var base = $('#aiBaseUrl'), model = $('#aiModel'), key = $('#aiApiKey'), status = $('#aiSettingsStatus');
+    if (base) base.value = aiSettings.baseUrl || AI_DEFAULTS.baseUrl;
+    if (model) model.value = aiSettings.model || AI_DEFAULTS.model;
+    if (key) key.value = aiSettings.apiKey || '';
+    if (status) status.textContent = '';
+    setKeyVisibility(false);
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(function () { var el = $('#aiApiKey'); if (el) el.focus(); }, 40);
+  }
+  function closeSettings(restoreFocus) {
+    var modal = $('#aiSettingsModal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    var key = $('#aiApiKey');
+    if (key) key.value = '';
+    setKeyVisibility(false);
+    if (restoreFocus !== false) {
+      var btn = $('#aiSettingsBtn');
+      if (btn) btn.focus();
+    }
+  }
+  function refreshAiGreetingIfIdle() {
+    var a = current();
+    if (a && state.drawer === 'ai' && aiState.forId === a.id && !aiState.messages.length) resetAiChat();
+    else updateAiModeUi();
+  }
+  function saveAiSettings() {
+    var baseInput = $('#aiBaseUrl'), modelInput = $('#aiModel'), keyInput = $('#aiApiKey'), status = $('#aiSettingsStatus');
+    var baseUrl = cleanBaseUrl(baseInput ? baseInput.value : '');
+    var model = (modelInput ? modelInput.value : '').trim();
+    var apiKey = (keyInput ? keyInput.value : '').trim();
+    var err = '';
+    if (baseUrl && !/^https?:\/\/[^\s]+$/i.test(baseUrl)) err = 'API Base URL 需以 http:// 或 https:// 开头，且不能包含空格。';
+    else if (apiKey && !baseUrl) err = '填写 API Key 前请先填写 API Base URL。';
+    else if (apiKey && !model) err = '填写 API Key 前请先填写模型名称。';
+    if (err) { if (status) status.textContent = err; return; }
+    if (!baseUrl) baseUrl = AI_DEFAULTS.baseUrl;
+    if (!model) model = AI_DEFAULTS.model;
+    aiSettings = { baseUrl: cleanBaseUrl(baseUrl), model: model, apiKey: apiKey };
+    var stored = persistAiSettings();
+    closeSettings(true);
+    refreshAiGreetingIfIdle();
+    if (!stored) showToast('已应用到本次会话；浏览器禁止本地存储，刷新后需重新填写', 3600);
+    else showToast(apiKey ? '设置已保存（仅存于本机浏览器）' : '已保存：未填写 Key，保持离线导读');
+  }
+  function clearAiKey() {
+    var keyInput = $('#aiApiKey');
+    if (keyInput) keyInput.value = '';
+    var changed = !!aiSettings.apiKey;
+    aiSettings.apiKey = '';
+    var stored = persistAiSettings();
+    setKeyVisibility(false);
+    var status = $('#aiSettingsStatus');
+    if (status) status.textContent = 'API Key 已清空，当前文章将使用离线导读；其余参数保存后生效。';
+    refreshAiGreetingIfIdle();
+    showToast(changed ? (stored ? 'API Key 已从本机浏览器清除' : 'API Key 已从本次会话清除') : '当前没有保存的 API Key');
+  }
+  function applyPreset(baseUrl, model) {
+    var base = $('#aiBaseUrl'), modelInput = $('#aiModel'), status = $('#aiSettingsStatus');
+    if (base) base.value = baseUrl;
+    if (modelInput) modelInput.value = model;
+    if (status) status.textContent = '已填入预设，仍可自由修改；API Key 需填写你自己的。';
+  }
+  function clearAiChat() {
+    var a = current();
+    if (!a) return;
+    if (!aiState.messages.length && !aiState.pending) {
+      resetAiChat();
+      showToast('当前对话已是初始状态');
+      return;
+    }
+    resetAiChat();
+    showToast('已清空当前文章的对话');
+  }
+  function setAiBusy(busy) {
+    aiState.pending = !!busy;
+    $$('#aiChips .chip').forEach(function (b) { b.disabled = !!busy; });
+    var send = $('#aiSend');
+    if (send) send.disabled = !!busy;
+    updateAiModeUi();
+  }
+  function cancelAiRequest() {
+    aiState.reqSeq += 1;
+    if (aiState.controller) {
+      try { aiState.controller.abort(); } catch (e) {}
+    }
+    aiState.controller = null;
+    if (aiState.pending) setAiBusy(false);
   }
   function buildQuickResponse(key) {
     var a = current();
@@ -1415,25 +1695,291 @@ main { min-width: 0; outline: none; }
       '要求：先直接回答我的问题，再展开推理；区分简报所载事实、外部评论与你的判断；不确定处明确说明；除非我要求，不要复述全文。'
     ].join('\n');
   }
-  function sendAiQuestion(raw) {
-    var q = String(raw || '').trim();
-    if (!q || !current()) return;
-    addMessage('user', q);
+  function aiError(message) {
+    var err = new Error(message);
+    err.isAi = true;
+    return err;
+  }
+  function buildSystemPrompt(a) {
+    var src = (a && a.source) || {};
+    var steps = (Array.isArray(a.logicSteps) ? a.logicSteps : []).map(function (s, i) {
+      return '阶段' + (s.step || pad2(i + 1)) + ' ' + (s.label || '') + '：' + (s.content || '');
+    }).join('\n');
+    var cases = (Array.isArray(a.evidence) ? a.evidence : []).map(function (e, i) {
+      return (i + 1) + '. ' + (e.title || '') + '：' + (e.detail || '');
+    }).join('\n');
+    var quotes = (Array.isArray(a.quotes) ? a.quotes : []).map(function (q, i) {
+      return (i + 1) + '. 原文：' + (q.en || '') + '\n   译文：' + (q.zh || '') + '\n   出处：' + (q.ref || '');
+    }).join('\n');
+    var comments = (Array.isArray(a.comments) ? a.comments : []).map(function (c, i) {
+      var parts = splitCommentNote(c.text);
+      return (i + 1) + '. [' + (c.type || '') + '] ' + (parts.body || '') + ' —— ' + (c.author || '') +
+        (parts.note ? '（' + parts.note + '）' : '');
+    }).join('\n');
+    return [
+      '你是我在这份深度研读简报上的思想讨论伙伴。你的风格：锐利、克制、有判断力。',
+      '',
+      '对话原则：',
+      '1. 先直接回应我当前的问题，再给理由；观点明确但不武断，不做无原则的迎合，也不堆砌空话。',
+      '2. 严格区分三类信息：【简报所载】、【外部评论所引】与【你的推断】。简报没有覆盖或证据不足之处直接说明不确定，不编造数据、人名、引文或来源。',
+      '3. 我的问题超出简报范围时，可用可靠通识与逻辑推演回应，但须标明这是延伸讨论。',
+      '4. 使用中文，段落紧凑；除非我明确要求，不要大段复述简报原文。',
+      '',
+      '===== 当前文章完整简报 =====',
+      '【标题】' + (a.title || ''),
+      '【副标题】' + (a.subtitle || ''),
+      '【来源】' + (src.author || '') + '｜' + (src.publication || '') + '｜' + (a.date || '') + '｜' + (src.url || ''),
+      '【综合评分与时长】' + fmtScore(a.score) + ' / 10｜预计研读 ' + (a.readTime || '—'),
+      '【领域标签】' + (Array.isArray(a.tags) ? a.tags.join('、') : ''),
+      '',
+      '【01 主旨与问题意识】',
+      (a.thesis || '（简报未提供）'),
+      '',
+      '【02 深度逻辑拆解】',
+      steps || '（简报未提供）',
+      '',
+      '【03 详实论据与案例】',
+      cases || '（简报未提供）',
+      '',
+      '【04 精彩原文摘录】',
+      quotes || '（简报未提供）',
+      '',
+      '【05 精选外部评论】',
+      comments || '（简报未提供）',
+      '',
+      '【06 现实启发与行动锚点】',
+      (a.takeaways || '（简报未提供）')
+    ].join('\n');
+  }
+  function httpErrorMessage(status, detail) {
+    var tail = detail ? '（服务端提示：' + detail + '）' : '';
+    if (status === 401 || status === 403) {
+      return 'API Key 无效或没有访问权限（HTTP ' + status + '）' + tail + '。请点击右上角 ⚙ 检查 Key 是否填写完整正确，并确认 Base URL 与该服务商匹配。';
+    }
+    if (status === 402) return '账户额度不足（HTTP 402）' + tail + '。请到服务商控制台充值，或更换有余额的 Key。';
+    if (status === 429) return '请求过于频繁或额度已用尽（HTTP 429）' + tail + '。请稍后重试，或检查账户配额与当前模型的限额。';
+    if (status === 404) return '接口或模型不存在（HTTP 404）' + tail + '。请检查 Base URL 是否包含正确路径（如 /v1），以及 Model 名称是否正确。';
+    if (status === 400 || status === 422) return '请求被服务端拒绝（HTTP ' + status + '）' + tail + '。常见原因是模型名不存在、账户未开通该模型或参数不被支持。';
+    if (status >= 500) return '模型服务暂时不可用（HTTP ' + status + '）' + tail + '。请稍后重试。';
+    return '请求失败（HTTP ' + status + '）' + tail + '。';
+  }
+  function aiNetworkError(err) {
+    var msg = '无法连接模型服务。';
+    if (window.location && window.location.protocol === 'file:') {
+      msg += '当前通过 file:// 直接打开页面，浏览器通常会拦截跨域请求；请改用「启动思想蒸馏器.bat」或 GitHub Pages 访问后再试。';
+    } else {
+      msg += '常见原因是：API Base URL 填写有误、网络不可用，或该服务商不允许浏览器跨域（CORS）直连。可核对 Base URL，或改用支持 CORS 的兼容端点/代理。';
+    }
+    var raw = err && err.message ? String(err.message) : '';
+    if (raw && !/failed to fetch|load failed|networkerror|fetch failed/i.test(raw)) msg += '（' + raw + '）';
+    return msg;
+  }
+  async function readErrorDetail(res) {
+    try {
+      var raw = await res.text();
+      if (!raw) return '';
+      try {
+        var obj = JSON.parse(raw);
+        var e = obj && (obj.error || obj);
+        var msg = e && (e.message || e.msg || e.detail || e.code);
+        if (msg) return String(msg).replace(/\s+/g, ' ').slice(0, 220);
+      } catch (e2) {}
+      return String(raw).replace(/\s+/g, ' ').slice(0, 160);
+    } catch (e3) { return ''; }
+  }
+  function applySsePayload(payload, holder, onDelta) {
+    if (!payload || payload === '[DONE]') return;
+    var obj;
+    try { obj = JSON.parse(payload); } catch (e) { return; }
+    if (obj && obj.error) {
+      var em = typeof obj.error === 'string' ? obj.error : (obj.error.message || '模型服务返回错误');
+      throw aiError('模型服务返回错误：' + em);
+    }
+    var choice = obj && obj.choices && obj.choices[0];
+    if (!choice) return;
+    var delta = choice.delta ? choice.delta.content : null;
+    if (delta == null && choice.message) delta = choice.message.content;
+    if (Array.isArray(delta)) {
+      delta = delta.map(function (part) { return part && typeof part.text === 'string' ? part.text : ''; }).join('');
+    }
+    if (typeof delta === 'string' && delta) {
+      holder.text += delta;
+      if (onDelta) onDelta(holder.text);
+    }
+  }
+  async function readSseStream(res, onDelta) {
+    var reader = res.body.getReader();
+    var decoder = new TextDecoder('utf-8');
+    var holder = { text: '' };
+    var buffer = '';
+    var done = false;
+    while (!done) {
+      var chunk = await reader.read();
+      if (chunk.done) {
+        done = true;
+        buffer += decoder.decode();
+      } else {
+        buffer += decoder.decode(chunk.value, { stream: true });
+      }
+      var lines = buffer.split(/\r?\n/);
+      buffer = lines.pop() || '';
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i].trim();
+        if (!line || line.charAt(0) === ':' || line.indexOf('data:') !== 0) continue;
+        applySsePayload(line.slice(5).trim(), holder, onDelta);
+      }
+    }
+    var rest = buffer.trim();
+    if (rest && rest.indexOf('data:') === 0) applySsePayload(rest.slice(5).trim(), holder, onDelta);
+    return holder.text;
+  }
+  function parseSseText(raw, onDelta) {
+    var holder = { text: '' };
+    String(raw || '').split(/\r?\n/).forEach(function (rawLine) {
+      var line = rawLine.trim();
+      if (!line || line.charAt(0) === ':' || line.indexOf('data:') !== 0) return;
+      applySsePayload(line.slice(5).trim(), holder, onDelta);
+    });
+    return holder.text;
+  }
+  function extractMessageContent(data) {
+    if (!data) return '';
+    if (data.error) {
+      var e = data.error;
+      throw aiError('模型服务返回错误：' + (typeof e === 'string' ? e : (e.message || '未知错误')));
+    }
+    var choice = data.choices && data.choices[0];
+    if (!choice) return '';
+    if (choice.message && typeof choice.message.content === 'string') return choice.message.content;
+    if (typeof choice.text === 'string') return choice.text;
+    return '';
+  }
+  function offlineFallback(a, q) {
     var prompt = buildPrompt(q);
     aiState.lastPrompt = prompt;
     addMessage('assistant',
-      '<span class="msg-kicker">离线研讨模式</span>' +
-      '<p>本页是离线阅读器，未接入实时大模型，因此不会伪造对你的回答。我已把《' + esc((current() || {}).title || '') +
-      '》的核心内容与你的问题整理成一段研讨提示词。</p>' +
-      '<p class="msg-note">复制后粘贴到 WorkBuddy 或任意 AI 对话中，即可继续这次研讨。</p>' +
+      '<span class="msg-kicker">离线导读 · 未配置 API Key</span>' +
+      '<p>当前未配置 API Key，本页不会伪造模型回答。我已把《' + esc(a.title || '') + '》的核心内容与你的问题整理成一段研讨提示词。</p>' +
+      '<p class="msg-note">点击右上角 ⚙ 填写 API Base URL、模型与 Key 后，可直接在这里多轮对话；也可以复制提示词，粘贴到 WorkBuddy 或任意 AI 对话中继续研讨。</p>' +
       '<button class="inline-copy" type="button" data-ai-copy="1">复制研讨提示词</button>' +
+      '<button class="inline-copy" type="button" data-ai-open-settings="1">设置 API Key</button>' +
       '<details class="prompt-preview"><summary>查看提示词</summary><pre>' + esc(prompt) + '</pre></details>');
+  }
+  async function sendAiQuestion(raw) {
+    var q = String(raw || '').trim();
+    var a = current();
+    if (!q || !a) return;
+    if (aiState.pending) { showToast('上一条仍在生成，请稍候或先清空对话'); return; }
+    addMessage('user', q);
+    if (!hasApiKey()) { offlineFallback(a, q); return; }
+    var endpoint = aiEndpoint(aiSettings.baseUrl);
+    if (!endpoint) { offlineFallback(a, q); return; }
+    var seq = ++aiState.reqSeq;
+    var controller = null;
+    try { controller = new AbortController(); } catch (e) { controller = null; }
+    aiState.controller = controller;
+    aiState.messages.push({ role: 'user', content: q });
+    setAiBusy(true);
+    var bubble = addMessage('assistant',
+      '<span class="msg-kicker" data-role="kicker">思想伙伴 · 生成中</span>' +
+      '<div class="llm-text" data-role="text"></div>' +
+      '<p class="msg-note" data-role="hint">模型正在思考…</p>', 'is-streaming');
+    var payloadMessages = [{ role: 'system', content: buildSystemPrompt(a) }].concat(aiState.messages.map(function (m) {
+      return { role: m.role, content: m.content };
+    }));
+    var updateBubble = function (text) {
+      if (seq !== aiState.reqSeq || !bubble || !bubble.isConnected) return;
+      var textEl = bubble.querySelector('[data-role="text"]');
+      var hintEl = bubble.querySelector('[data-role="hint"]');
+      if (textEl) textEl.textContent = text;
+      if (hintEl && text) hintEl.remove();
+      scrollAiBottom();
+    };
+    try {
+      var res;
+      try {
+        res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + aiSettings.apiKey },
+          body: JSON.stringify({ model: aiSettings.model, messages: payloadMessages, stream: true }),
+          signal: controller ? controller.signal : undefined
+        });
+      } catch (netErr) {
+        if (netErr && netErr.name === 'AbortError') throw netErr;
+        throw aiError(aiNetworkError(netErr));
+      }
+      if (!res.ok) {
+        var detail = await readErrorDetail(res);
+        throw aiError(httpErrorMessage(res.status, detail));
+      }
+      var ctype = String(res.headers.get('content-type') || '').toLowerCase();
+      var replyText = '';
+      if (ctype.indexOf('text/event-stream') !== -1 && res.body && typeof res.body.getReader === 'function') {
+        replyText = await readSseStream(res, updateBubble);
+      } else if (ctype.indexOf('application/json') !== -1) {
+        var data = await res.json();
+        replyText = extractMessageContent(data);
+        updateBubble(replyText);
+      } else {
+        var rawText = await res.text();
+        var trimmed = rawText.trim();
+        if (trimmed.charAt(0) === '{') {
+          try {
+            replyText = extractMessageContent(JSON.parse(trimmed));
+          } catch (je) {
+            if (je && je.isAi) throw je;
+            throw aiError('模型返回了无法解析的内容，请检查 Base URL 是否指向兼容 OpenAI 的接口。');
+          }
+          updateBubble(replyText);
+        } else {
+          replyText = parseSseText(rawText, updateBubble);
+        }
+      }
+      if (seq !== aiState.reqSeq) return;
+      if (!replyText || !replyText.trim()) throw aiError('模型返回了空内容。可能是额度、模型名或接口参数问题，请检查设置后重试。');
+      replyText = replyText.trim();
+      aiState.messages.push({ role: 'assistant', content: replyText });
+      if (bubble && bubble.isConnected) {
+        bubble.classList.remove('is-streaming');
+        var kicker = bubble.querySelector('[data-role="kicker"]');
+        if (kicker) kicker.textContent = '思想伙伴 · ' + (aiSettings.model || '模型');
+        var hint = bubble.querySelector('[data-role="hint"]');
+        if (hint) hint.remove();
+        var copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'inline-copy';
+        copyBtn.setAttribute('data-ai-copy-reply', String(aiState.messages.length - 1));
+        copyBtn.textContent = '复制这条回答';
+        bubble.appendChild(copyBtn);
+      }
+      scrollAiBottom();
+    } catch (err) {
+      if (seq !== aiState.reqSeq) return;
+      if (err && err.name === 'AbortError') return;
+      var last = aiState.messages[aiState.messages.length - 1];
+      if (last && last.role === 'user') aiState.messages.pop();
+      var message = err && err.isAi
+        ? err.message
+        : (err && err.name === 'TypeError' ? aiNetworkError(err) : (err && err.message ? err.message : '请求失败，请稍后重试。'));
+      if (bubble && bubble.isConnected) bubble.remove();
+      addMessage('assistant',
+        '<span class="msg-kicker">请求未完成</span>' +
+        '<p>' + esc(message) + '</p>' +
+        '<p class="msg-note">本条提问未写入对话上下文，修正后可以重新发送。API Key 不会显示在对话或错误提示中。</p>' +
+        '<button class="inline-copy" type="button" data-ai-open-settings="1">检查 API 设置</button>', 'is-error');
+    } finally {
+      if (seq === aiState.reqSeq) {
+        aiState.controller = null;
+        setAiBusy(false);
+      }
+    }
   }
   function sendAiInput() {
     var input = $('#aiInput');
     if (!input) return;
     var val = input.value.trim();
     if (!val) { input.focus(); showToast('请输入你想讨论的问题'); return; }
+    if (aiState.pending) { showToast('上一条仍在生成，请稍候'); return; }
     input.value = '';
     input.style.height = 'auto';
     sendAiQuestion(val);
@@ -1441,12 +1987,26 @@ main { min-width: 0; outline: none; }
   }
   function onChipClick(e) {
     var chip = e.target.closest('[data-ai-chip]');
-    if (!chip) return;
-    var key = chip.dataset.aiChip;
-    addMessage('user', chip.textContent.trim());
-    addMessage('assistant', buildQuickResponse(key));
+    if (!chip || chip.disabled) return;
+    if (aiState.pending) { showToast('上一条仍在生成，请稍候或先清空对话'); return; }
+    var key = chip.getAttribute('data-ai-chip');
+    var text = chip.textContent.replace(/\s+/g, ' ').trim();
+    if (hasApiKey()) { sendAiQuestion(text); return; }
+    addMessage('user', text);
+    addMessage('assistant', buildQuickResponse(key) +
+      '<p class="msg-note">当前为离线导读，由简报字段结构化生成；点击右上角 ⚙ 配置 API Key 后可获得模型实时回应。</p>' +
+      '<button class="inline-copy" type="button" data-ai-open-settings="1">设置 API Key</button>');
   }
   function onChatClick(e) {
+    var openBtn = e.target.closest('[data-ai-open-settings]');
+    if (openBtn) { openSettings(); return; }
+    var copyReply = e.target.closest('[data-ai-copy-reply]');
+    if (copyReply) {
+      var idx = Number(copyReply.getAttribute('data-ai-copy-reply'));
+      var msg = aiState.messages[idx];
+      if (msg && msg.role === 'assistant') copyText(msg.content, '已复制模型回答');
+      return;
+    }
     var copyBtn = e.target.closest('[data-ai-copy]');
     if (!copyBtn) return;
     copyText(aiState.lastPrompt || buildPrompt(''), '已复制研讨提示词');
@@ -1469,6 +2029,28 @@ main { min-width: 0; outline: none; }
     $('#aiChat').addEventListener('click', onChatClick);
     $('#aiSend').addEventListener('click', sendAiInput);
     $('#aiCopyContext').addEventListener('click', copyContext);
+    $('#aiClearBtn').addEventListener('click', clearAiChat);
+    $('#aiSettingsBtn').addEventListener('click', openSettings);
+    $('#aiSettingsClose').addEventListener('click', function () { closeSettings(true); });
+    $('#aiSettingsCancel').addEventListener('click', function () { closeSettings(true); });
+    $('#aiSettingsSave').addEventListener('click', saveAiSettings);
+    $('#aiClearKey').addEventListener('click', clearAiKey);
+    $('#aiKeyToggle').addEventListener('click', function () {
+      var key = $('#aiApiKey');
+      if (key) setKeyVisibility(key.type === 'password');
+    });
+    $('#aiSettingsModal').addEventListener('click', function (e) {
+      if (e.target === this) closeSettings(true);
+    });
+    $('#aiSettingsModal').addEventListener('keydown', function (e) {
+      var tag = ((e.target && e.target.tagName) || '').toLowerCase();
+      if (e.key === 'Enter' && tag === 'input') { e.preventDefault(); saveAiSettings(); }
+    });
+    $$('[data-ai-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyPreset(btn.getAttribute('data-base') || '', btn.getAttribute('data-model') || '');
+      });
+    });
     var input = $('#aiInput');
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
