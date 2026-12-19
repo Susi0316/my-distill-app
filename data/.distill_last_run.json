@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-19",
+  "status": "done",
+  "candidate_scores": [
+    {
+      "title": "The afterlife of certainty",
+      "source": "Aeon",
+      "score": 9.0,
+      "verdict": "入选"
+    },
+    {
+      "title": "Structural limits",
+      "source": "Aeon",
+      "score": 8.6,
+      "verdict": "入选"
+    },
+    {
+      "title": "The vindication of Ernst Mach?",
+      "source": "Aeon",
+      "score": 7.4,
+      "verdict": "未达标"
+    },
+    {
+      "title": "What was coding?",
+      "source": "Aeon",
+      "score": 7.3,
+      "verdict": "未达标"
+    },
+    {
+      "title": "Doulas at the threshold",
+      "source": "Aeon",
+      "score": 7.2,
+      "verdict": "未达标"
+    }
+  ],
+  "note": "当日已由补跑流程生成 2 篇简报（2026-12-19-01 / -02），articles.json 与 articles.js 已同步并推送。",
+  "timestamp": "2026-12-19T18:10:03+08:00"
+}
