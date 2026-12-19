@@ -1,8 +1,8 @@
 {
   "date": "2026-12-19",
   "status": "done",
-  "style": "A",
-  "style_note": "今日两篇为 2026-12-18 旧规范所写，作为轮换基准标记为 A；新文风规范自下一篇起生效，次日应避开 A。",
+  "style": "D",
+  "style_note": "文风升级验收生成：新增 -03（风格 D 直白备忘录）与 -04（风格 B 犀利播客感）；此前 -01/-02 为旧规范。次日避开 D。",
   "candidate_scores": [
     {
       "title": "The afterlife of certainty",
