@@ -455,10 +455,13 @@ def main():
         return 0
 
     api_key = os.environ.get("LLM_API_KEY", "").strip()
-    base_url = os.environ.get("LLM_BASE_URL", "https://api.deepseek.com/v1").strip()
-    model = os.environ.get("LLM_MODEL", "deepseek-chat").strip()
+    base_url = os.environ.get("LLM_BASE_URL", "").strip()
+    model = os.environ.get("LLM_MODEL", "").strip()
     if not api_key:
         log("[error] 未配置 LLM_API_KEY（GitHub Secrets），无法打分提纯。")
+        return 2
+    if not base_url or not model:
+        log("[error] 未配置 LLM_BASE_URL / LLM_MODEL（GitHub Secrets），无法打分提纯。")
         return 2
 
     log("\n调用 LLM 打分 ...")
