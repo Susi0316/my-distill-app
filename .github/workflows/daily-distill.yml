@@ -1,0 +1,58 @@
+name: Daily Distill · 全球前沿思想蒸馏器
+
+# 北京时间 07:30 = UTC 23:30（前一天）。GitHub Actions 的 cron 一律按 UTC 解释。
+# 若需要改为其他北京时间，按「目标北京时间 - 8 小时」换算后填入 cron。
+on:
+  schedule:
+    - cron: '30 23 * * *'
+  # 允许在 Actions 页面点 "Run workflow" 手动测试
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 同一时间只允许一个蒸馏任务运行，避免并发写冲突
+concurrency:
+  group: daily-distill
+  cancel-in-progress: false
+
+jobs:
+  distill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run daily distillation
+        id: distill
+        env:
+          # 全部由 GitHub Secrets 注入，脚本与仓库内不得出现明文密钥
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          TZ: Asia/Shanghai
+        run: python scripts/daily_distill.py
+
+      - name: Commit and push
+        env:
+          TZ: Asia/Shanghai
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/articles.json data/articles.js briefings/
+          if git diff --cached --quiet; then
+            echo "No changes to commit (no article passed the 7.5 threshold, or already up to date)."
+          else
+            git commit -m "daily update $(date +%F)"
+            git pull --rebase origin main
+            git push
+          fi
