@@ -1,40 +1,58 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "status": "done",
-  "style": "D",
-  "style_note": "文风升级验收生成：新增 -03（风格 D 直白备忘录）与 -04（风格 B 犀利播客感）；此前 -01/-02 为旧规范。次日避开 D。",
+  "style": "C",
+  "style_note": "题材为人物抉择与商业史（扎克伯格+创业决定因素），匹配商业/历史故事；避开昨日 D。",
   "candidate_scores": [
     {
-      "title": "The afterlife of certainty",
-      "source": "Aeon",
-      "score": 9.0,
+      "title": "Who becomes a founder?",
+      "source": "Marginal Revolution",
+      "score": 8.8,
       "verdict": "入选"
     },
     {
-      "title": "Structural limits",
-      "source": "Aeon",
-      "score": 8.6,
-      "verdict": "入选"
-    },
-    {
-      "title": "The vindication of Ernst Mach?",
-      "source": "Aeon",
-      "score": 7.4,
-      "verdict": "未达标"
-    },
-    {
-      "title": "What was coding?",
-      "source": "Aeon",
+      "title": "John Burn-Murdoch on improvements in teen mental health",
+      "source": "Marginal Revolution",
       "score": 7.3,
       "verdict": "未达标"
     },
     {
-      "title": "Doulas at the threshold",
-      "source": "Aeon",
+      "title": "The Limits of Regulating AI Safety Through Liability and Insurance",
+      "source": "Marginal Revolution",
       "score": 7.2,
+      "verdict": "未达标"
+    },
+    {
+      "title": "The Effects of Teacher-Facing Generative AI",
+      "source": "Marginal Revolution",
+      "score": 7.1,
+      "verdict": "未达标"
+    },
+    {
+      "title": "How does AI change talent spotting?",
+      "source": "Marginal Revolution",
+      "score": 7.0,
+      "verdict": "未达标"
+    },
+    {
+      "title": "Debt information and legal institutions in ancient Greece",
+      "source": "Marginal Revolution",
+      "score": 7.0,
+      "verdict": "未达标"
+    },
+    {
+      "title": "The Great Recession and fertility",
+      "source": "Marginal Revolution",
+      "score": 6.7,
+      "verdict": "未达标"
+    },
+    {
+      "title": "The economics of restaurant evaluation",
+      "source": "Marginal Revolution",
+      "score": 6.5,
       "verdict": "未达标"
     }
   ],
-  "note": "当日已由补跑流程生成 2 篇简报（2026-12-19-01 / -02），articles.json 与 articles.js 已同步并推送。",
-  "timestamp": "2026-12-19T18:10:03+08:00"
+  "note": "补跑：本机当日 07:30 未触发，18:42 手动/调度触发后按第七节完成完整流程。Aeon 当日无新达标文（Doulas 12-18 昨日已评 7.2），Dwarkesh 最新 12-03 超时窗；MR 本次正文可抓取。入选 1 篇，articles.json/js 已同步，校验通过。",
+  "timestamp": "2026-12-20T18:50:00+08:00"
 }
