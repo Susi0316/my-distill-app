@@ -1,15 +1,50 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "status": "done",
-  "style": "A",
-  "style_note": "题材为心理学/认知与政治文化的叙事长特稿（共情的开关机制），匹配智识随笔；避开昨日 C。",
+  "style": "C",
+  "style_note": "题材为科学史/身份政治叙事长文与意识科学思想特稿，人物与典故密集，匹配商业/历史故事；避开昨日 A。",
   "candidate_scores": [
     {
-      "title": "The End of Empathy",
-      "source": "Noema Magazine",
-      "date": "12-17",
-      "score": 8.7,
+      "title": "The hominin in the mirror",
+      "source": "Aeon",
+      "date": "12-21",
+      "score": 9.1,
       "verdict": "入选"
+    },
+    {
+      "title": "Mapping our dynamic minds",
+      "source": "Aeon",
+      "date": "12-22",
+      "score": 8.4,
+      "verdict": "入选"
+    },
+    {
+      "title": "One big reason why crime rates are falling",
+      "source": "Marginal Revolution",
+      "date": "12-19",
+      "score": 7.3,
+      "verdict": "未达标"
+    },
+    {
+      "title": "Who Benefits from U.S. Permitting Reform?",
+      "source": "Marginal Revolution",
+      "date": "12-21",
+      "score": 7.2,
+      "verdict": "未达标"
+    },
+    {
+      "title": "The Effects of Teacher-Facing Generative AI",
+      "source": "Marginal Revolution",
+      "date": "12-20",
+      "score": 7.1,
+      "verdict": "未达标"
+    },
+    {
+      "title": "The Great Recession and fertility",
+      "source": "Marginal Revolution",
+      "date": "12-19",
+      "score": 7.0,
+      "verdict": "未达标"
     },
     {
       "title": "Toward a theory of which countries have good food",
@@ -19,55 +54,27 @@
       "verdict": "未达标"
     },
     {
-      "title": "ACX Survey Results 2026",
-      "source": "Astral Codex Ten",
-      "date": "12-18",
+      "title": "The economics of restaurant evaluation",
+      "source": "Marginal Revolution",
+      "date": "12-20",
       "score": 6.5,
       "verdict": "未达标"
-    },
-    {
-      "title": "Liberal absolutism (Louis Hartz)",
-      "source": "Aeon",
-      "date": "12-14",
-      "score": 7.0,
-      "verdict": "超时窗(12-14)"
     },
     {
       "title": "Doulas at the threshold",
       "source": "Aeon",
       "date": "12-18",
-      "score": 7.2,
+      "score": null,
       "verdict": "查重排除(12-19已评)"
     },
     {
-      "title": "The afterlife of certainty",
-      "source": "Aeon",
-      "date": "12-17",
-      "score": 9.0,
-      "verdict": "查重排除(12-19已提纯)"
-    },
-    {
-      "title": "Structural limits (AlphaFold)",
-      "source": "Aeon",
-      "date": "12-15",
-      "score": 8.6,
-      "verdict": "查重排除(12-19已提纯)"
-    },
-    {
-      "title": "Sharp Tech on Video: Physical World Moats",
-      "source": "Stratechery",
-      "date": "12-18",
+      "title": "No Internal/External Gap",
+      "source": "Dwarkesh Podcast",
+      "date": "12-02",
       "score": null,
-      "verdict": "直接剔除(产品视频)"
-    },
-    {
-      "title": "Walter Isaacson on Fading Elites, Dark Geniuses, and the Limits of AI",
-      "source": "Conversations with Tyler",
-      "date": "未提供",
-      "score": null,
-      "verdict": "发布日期不可核实"
+      "verdict": "超时窗"
     }
   ],
-  "note": "第一梯队当日无窗口内达标新文；取第二梯队 Noema《The End of Empathy》(12-17, 8.7)，严格时窗外一天按既往口径纳入。入选 1 篇，articles.json/js 已同步，校验通过。",
-  "timestamp": "2026-12-21T14:20:40+08:00"
+  "note": "第一梯队 Aeon 两篇达标入选（9.1 / 8.4）；MR 短文最高 7.3 未达标；Dwarkesh 超时窗。两篇均按原文全文提纯，外部评论均标注真实来源。",
+  "timestamp": "2026-12-22T21:55:00+08:00"
 }

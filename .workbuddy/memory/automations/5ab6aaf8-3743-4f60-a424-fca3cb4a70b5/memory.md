@@ -25,3 +25,25 @@
 - 校验：JSON 可解析/无 BOM/日期降序/字段齐全；JS 数组与 JSON 等价；引语与正文逐字一致（去空白比对）。通过。
 - Git：commit 9c38acc "daily update 2026-12-20"，push 成功（origin 已配置）。
 - 经验：校验脚本比对 thesis/takeaways 需去空白（MD 分段、JSON 拼接）；分段字数易超 250，需逐段压到 ≤257；临时脚本与 __pycache__ 提交前清理。
+
+## 2026-12-21 14:14 补跑（完整流程）
+- 当日产出检查：briefings 无当日文件、articles.json 最新 12-20、状态文件记 12-20/done/C 未记当日 → 判定「未处理」，执行完整补跑。
+- 抓取：Aeon 最新 Doulas 12-18（12-19 已评 7.2 排除）、Dwarkesh 最新 12-02 超时窗；MR 唯一未评「good food」12-20 为六条清单短文（6.8 未达标）；ACX Survey 12-18（6.5）、Stratechery 产品视频剔除、CWT 日期不可核实。第一梯队无达标新文，启用第二梯队。
+- 入选 1 篇：2026-12-21-01《共情不是文明漏洞，是权力最怕的那个开关》8.7 分（Noema《The End of Empathy》，Jacob Baynham 12-17；认同门=共情开关、妖魔化→关共情→暴行、共情是可练肌肉）。注意：12-17 严格 1~3 日窗口外一天，已如实标注，按既往口径纳入。
+- 未达标：good food 6.8、ACX Survey 6.5、Liberal absolutism 7.0(超时窗)。查重排除 Doulas/天堂之门/AlphaFold。
+- 文风 A（智识随笔），避开昨日 C。字数：01=317、逻辑三段 238/247/223、06=215，正文合计 2379（1500~2500 内）。
+- 落盘：briefings/2026-12-21_共情的开关.md；articles.json 前置 1 条（共 7 条，保留历史）；articles.js 紧凑单行同步；.distill_last_run.json→style=A。
+- 校验：JSON 可解析/无 BOM/日期降序/字段齐全；JS 数组与 JSON 等价；引语逐字一致；字数达标。PASS。
+- Git：commit 4252bab "daily update 2026-12-21"，push 成功（origin 已配置）。
+- 经验：articles.js 历史约定为紧凑单行 JSON（separators=(',',':')）+ 单行注释，非 indent 格式；生成器用一次性脚本写 MD/JSON/JS/state 四件套并自校验，避免多处不一致；候选表日期逐条写，勿用来源映射统一值。
+
+## 2026-12-22 21:49 补跑（完整流程）
+- 当日产出检查：briefings 无当日文件、articles.json 最新 12-21、状态文件记 12-21/done/A 未记当日 → 判定「未处理」，完整补跑。
+- 抓取：Aeon 两篇窗口内长文达标；Dwarkesh 最新 12-02 超时窗；MR 窗口内 8 篇短文最高 7.3 未达标。
+- 入选 2 篇：2026-12-22-01《尼安德特人是一面镜子》9.1（Peter Sahlins，Aeon 12-21，科学史/身份政治）；2026-12-22-02《大脑不是计算机，是一支踩在临界点上的管弦乐队》8.4（Kringelbach & Deco，Aeon 12-22，意识科学）。
+- 未达标：MR 犯罪率 7.3、Permitting Reform 7.2、教师 AI 7.1、大衰退生育 7.0、good food 6.8、餐厅评价 6.5；查重排除 Doulas；Dwarkesh 超时窗。
+- 文风 C（商业/历史故事），避开昨日 A。字数：01 合计 2407、02 合计 2292，各段与 01/06 均达标（1500~2500）。
+- 落盘：briefings/2026-12-22_尼安德特人的镜子.md、briefings/2026-12-22_临界点上的管弦乐队.md；articles.json 前置 2 条（共 9 条）；articles.js 同步；state→style=C。
+- 校验 ALL PASS（JSON 无 BOM/降序/字段齐全/score数字；JS=JSON 且 </ 转义；MD 逐字一致；字数达标）。
+- 经验：生成脚本必须幂等——更新 articles.json 前先按 date 剔除当日旧条目再前置，否则重复运行叠加当日条目（本次曾从 7 条误增至 11 条，已修正重跑）；多篇时每篇「核心认知增量」应各自撰写，勿沿用同一段。
+- Git：见本轮最终汇报（commit / push 结果）。
