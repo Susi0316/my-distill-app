@@ -3,8 +3,6 @@ name: Daily Distill · 全球前沿思想蒸馏器
 # 北京时间 07:30 = UTC 23:30（前一天）。GitHub Actions 的 cron 一律按 UTC 解释。
 # 若需要改为其他北京时间，按「目标北京时间 - 8 小时」换算后填入 cron。
 on:
-  schedule:
-    - cron: '30 23 * * *'
   # 允许在 Actions 页面点 "Run workflow" 手动测试
   workflow_dispatch:
 
