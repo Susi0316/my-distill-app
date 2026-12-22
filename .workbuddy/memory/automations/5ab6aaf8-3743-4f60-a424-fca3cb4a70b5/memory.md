@@ -46,4 +46,4 @@
 - 落盘：briefings/2026-12-22_尼安德特人的镜子.md、briefings/2026-12-22_临界点上的管弦乐队.md；articles.json 前置 2 条（共 9 条）；articles.js 同步；state→style=C。
 - 校验 ALL PASS（JSON 无 BOM/降序/字段齐全/score数字；JS=JSON 且 </ 转义；MD 逐字一致；字数达标）。
 - 经验：生成脚本必须幂等——更新 articles.json 前先按 date 剔除当日旧条目再前置，否则重复运行叠加当日条目（本次曾从 7 条误增至 11 条，已修正重跑）；多篇时每篇「核心认知增量」应各自撰写，勿沿用同一段。
-- Git：见本轮最终汇报（commit / push 结果）。
+- Git：commit ef9e064 "daily update 2026-12-22" 成功（8 files changed）；push 被拒（non-fast-forward：远程 main 含本地未集成提交），随后 git fetch 遇 SSL/TLS 握手失败，无法拉取远程更新。按规则保留本地提交、不循环重试、不 force push、不重置。建议网络恢复后手动 git pull --rebase origin main 再 git push。工作区干净。
