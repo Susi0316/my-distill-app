@@ -1,80 +1,80 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-25",
   "status": "done",
-  "style": "C",
-  "style_note": "题材为科学史/身份政治叙事长文与意识科学思想特稿，人物与典故密集，匹配商业/历史故事；避开昨日 A。",
+  "style": "B",
+  "style_note": "两篇均为强反常识、观点交锋密集的论述（脆弱性风险观 / RLHF 旧账反驳仿真派），匹配犀利播客感；避开上一记录的 C。",
   "candidate_scores": [
     {
-      "title": "The hominin in the mirror",
+      "title": "What is a non-foolish risk?",
       "source": "Aeon",
-      "date": "12-21",
-      "score": 9.1,
+      "date": "12-24",
+      "score": 9.2,
       "verdict": "入选"
     },
     {
-      "title": "Mapping our dynamic minds",
-      "source": "Aeon",
+      "title": "Sergey Levine – Will we unlock general-purpose robotics in 2027?",
+      "source": "Dwarkesh Podcast",
       "date": "12-22",
-      "score": 8.4,
+      "score": 8.9,
       "verdict": "入选"
     },
     {
-      "title": "One big reason why crime rates are falling",
+      "title": "A Theory of Complexity Aversion",
       "source": "Marginal Revolution",
-      "date": "12-19",
+      "date": "12-22",
+      "score": 7.7,
+      "verdict": "达标，因上限未入选"
+    },
+    {
+      "title": "Conduct in U.S. Labor Markets",
+      "source": "Marginal Revolution",
+      "date": "12-24",
       "score": 7.3,
       "verdict": "未达标"
     },
     {
-      "title": "Who Benefits from U.S. Permitting Reform?",
-      "source": "Marginal Revolution",
-      "date": "12-21",
-      "score": 7.2,
-      "verdict": "未达标"
-    },
-    {
-      "title": "The Effects of Teacher-Facing Generative AI",
-      "source": "Marginal Revolution",
-      "date": "12-20",
+      "title": "What Child Is This",
+      "source": "Astral Codex Ten",
+      "date": "12-24",
       "score": 7.1,
       "verdict": "未达标"
     },
     {
-      "title": "The Great Recession and fertility",
+      "title": "Economic Development and the Production of Eminent Individuals",
       "source": "Marginal Revolution",
-      "date": "12-19",
+      "date": "12-24",
       "score": 7.0,
       "verdict": "未达标"
     },
     {
-      "title": "Toward a theory of which countries have good food",
+      "title": "The Hard Problem Of Consciousness Doesn't Correlate With Anything",
+      "source": "Astral Codex Ten",
+      "date": "12-23",
+      "score": 6.9,
+      "verdict": "未达标"
+    },
+    {
+      "title": "The market is pricing AI for drug discovery",
       "source": "Marginal Revolution",
-      "date": "12-20",
+      "date": "12-23",
       "score": 6.8,
       "verdict": "未达标"
     },
     {
-      "title": "The economics of restaurant evaluation",
+      "title": "Matt Clifford on where the food is good and why",
       "source": "Marginal Revolution",
-      "date": "12-20",
-      "score": 6.5,
+      "date": "12-23",
+      "score": 6.6,
       "verdict": "未达标"
     },
     {
-      "title": "Doulas at the threshold",
-      "source": "Aeon",
-      "date": "12-18",
-      "score": null,
-      "verdict": "查重排除(12-19已评)"
-    },
-    {
-      "title": "No Internal/External Gap",
-      "source": "Dwarkesh Podcast",
-      "date": "12-02",
-      "score": null,
-      "verdict": "超时窗"
+      "title": "Australia fact of the day",
+      "source": "Marginal Revolution",
+      "date": "12-23",
+      "score": 6.3,
+      "verdict": "未达标"
     }
   ],
-  "note": "第一梯队 Aeon 两篇达标入选（9.1 / 8.4）；MR 短文最高 7.3 未达标；Dwarkesh 超时窗。两篇均按原文全文提纯，外部评论均标注真实来源。",
-  "timestamp": "2026-12-22T21:55:00+08:00"
+  "note": "第一梯队 Aeon 12-24 长文（9.2）与 Dwarkesh 12-22 官方逐字稿（8.9）入选；MR Gabaix 7.7 达标但受 1~2 篇上限未提纯。均基于抓取的原文全文，外部评论均标注真实来源。",
+  "timestamp": "2026-12-25T10:55:00+08:00"
 }
