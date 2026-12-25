@@ -1,80 +1,52 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "status": "done",
-  "style": "B",
-  "style_note": "两篇均为强反常识、观点交锋密集的论述（脆弱性风险观 / RLHF 旧账反驳仿真派），匹配犀利播客感；避开上一记录的 C。",
+  "style": "C",
+  "style_note": "两篇均为企业/产业博弈与利益抉择叙事（专家数据生意、追觅纾困），匹配商业/历史故事；避开上一记录的 B。",
   "candidate_scores": [
     {
-      "title": "What is a non-foolish risk?",
-      "source": "Aeon",
+      "title": "10 万专家、8 千元一条数据和 12% 通过率，大模型背后的数据生意",
+      "source": "晚点 LatePost",
       "date": "12-24",
-      "score": 9.2,
+      "score": 9.3,
       "verdict": "入选"
     },
     {
-      "title": "Sergey Levine – Will we unlock general-purpose robotics in 2027?",
-      "source": "Dwarkesh Podcast",
-      "date": "12-22",
-      "score": 8.9,
+      "title": "晚点独家丨京东拟 20-30 亿元注资追觅：部分可转债、部分可能是货款",
+      "source": "晚点 LatePost",
+      "date": "12-23",
+      "score": 9.0,
       "verdict": "入选"
     },
     {
-      "title": "A Theory of Complexity Aversion",
-      "source": "Marginal Revolution",
-      "date": "12-22",
-      "score": 7.7,
+      "title": "30 岁开始的养老计划，为了 80 岁还能独立拉屎",
+      "source": "少数派 Matrix",
+      "date": "12-24",
+      "score": 8.1,
       "verdict": "达标，因上限未入选"
     },
     {
-      "title": "Conduct in U.S. Labor Markets",
-      "source": "Marginal Revolution",
+      "title": "AI浪潮下，被率先替代的残障标注员怎样了",
+      "source": "澎湃人物",
       "date": "12-24",
-      "score": 7.3,
-      "verdict": "未达标"
+      "score": 7.9,
+      "verdict": "达标，因上限未入选"
     },
     {
-      "title": "What Child Is This",
-      "source": "Astral Codex Ten",
-      "date": "12-24",
-      "score": 7.1,
-      "verdict": "未达标"
-    },
-    {
-      "title": "Economic Development and the Production of Eminent Individuals",
-      "source": "Marginal Revolution",
-      "date": "12-24",
+      "title": "在答案唾手可得的年代，重申深读与批评的价值",
+      "source": "上海书评／澎湃",
+      "date": "12-25",
       "score": 7.0,
-      "verdict": "未达标"
+      "verdict": "剔除（活动通报）"
     },
     {
-      "title": "The Hard Problem Of Consciousness Doesn't Correlate With Anything",
-      "source": "Astral Codex Ten",
-      "date": "12-23",
-      "score": 6.9,
-      "verdict": "未达标"
-    },
-    {
-      "title": "The market is pricing AI for drug discovery",
-      "source": "Marginal Revolution",
-      "date": "12-23",
+      "title": "夜读丨教室清空了，孩子们去哪儿？",
+      "source": "澎湃评论",
+      "date": "12-25",
       "score": 6.8,
-      "verdict": "未达标"
-    },
-    {
-      "title": "Matt Clifford on where the food is good and why",
-      "source": "Marginal Revolution",
-      "date": "12-23",
-      "score": 6.6,
-      "verdict": "未达标"
-    },
-    {
-      "title": "Australia fact of the day",
-      "source": "Marginal Revolution",
-      "date": "12-23",
-      "score": 6.3,
       "verdict": "未达标"
     }
   ],
-  "note": "第一梯队 Aeon 12-24 长文（9.2）与 Dwarkesh 12-22 官方逐字稿（8.9）入选；MR Gabaix 7.7 达标但受 1~2 篇上限未提纯。均基于抓取的原文全文，外部评论均标注真实来源。",
-  "timestamp": "2026-12-25T10:55:00+08:00"
+  "note": "按国内中文原创优先口径，两篇均取自晚点 LatePost 12-23/12-24 全文报道；外部评论来自真实公开来源并逐条标注非本文专评。",
+  "timestamp": "2026-12-26T07:45:00+08:00"
 }
