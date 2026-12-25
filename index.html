@@ -269,6 +269,7 @@ main { min-width: 0; outline: none; }
 }
 .quote-label { position: relative; display: block; font-family: var(--font-sans); font-size: 9.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--card-ink-muted); margin-bottom: 10px; }
 .quote-en { position: relative; font-family: var(--font-latin); font-size: 1.24rem; line-height: 1.66; letter-spacing: .004em; font-style: italic; color: var(--card-ink-fg); text-wrap: pretty; }
+.quote-cn { position: relative; margin: 0; font-family: var(--font-serif); font-size: 1.16rem; line-height: 1.92; letter-spacing: .01em; color: var(--card-ink-fg); text-align: justify; text-justify: inter-ideograph; }
 .quote-divider { height: 1px; background: var(--card-ink-line); margin: 20px 0 14px; }
 .quote-zh-label { display: block; font-family: var(--font-sans); font-size: 9.5px; letter-spacing: .2em; color: var(--card-ink-muted); margin-bottom: 6px; }
 .quote-zh { font-size: 1.02rem; line-height: 1.95; color: var(--card-ink-fg); text-align: justify; text-justify: inter-ideograph; }
@@ -853,13 +854,23 @@ main { min-width: 0; outline: none; }
     /* 04 */
     var quotes = Array.isArray(a.quotes) ? a.quotes : [];
     var qHtml = quotes.map(function (q, i) {
-      return '<figure class="quote-card">' +
-        '<span class="quote-label">Original Excerpt · ' + pad2(i + 1) + '</span>' +
+      var ref = '<p class="quote-ref">出处｜' + esc(q.ref || '[原文未提供具体出处]') + '</p>';
+      var head = '<span class="quote-label">Original Excerpt · ' + pad2(i + 1) + '</span>';
+      if (!q.en) {
+        return '<figure class="quote-card">' + head +
+          '<blockquote class="quote-cn" lang="zh-CN">' + esc(q.zh || '') + '</blockquote>' +
+          ref +
+          '<div class="quote-actions">' +
+            '<button class="quote-copy" type="button" data-action="copy-en" data-index="' + i + '">复制中文原文</button>' +
+          '</div>' +
+        '</figure>';
+      }
+      return '<figure class="quote-card">' + head +
         '<blockquote class="quote-en" lang="en">' + esc(q.en || '') + '</blockquote>' +
         '<div class="quote-divider" aria-hidden="true"></div>' +
         '<span class="quote-zh-label">中文译文</span>' +
         '<p class="quote-zh" lang="zh-CN">' + esc(q.zh || '') + '</p>' +
-        '<p class="quote-ref">出处｜' + esc(q.ref || '[原文未提供具体出处]') + '</p>' +
+        ref +
         '<div class="quote-actions">' +
           '<button class="quote-copy" type="button" data-action="copy-en" data-index="' + i + '">复制英文原文</button>' +
           '<button class="quote-copy" type="button" data-action="copy-both" data-index="' + i + '">复制中英对照</button>' +
@@ -1078,7 +1089,11 @@ main { min-width: 0; outline: none; }
       var q = (Array.isArray(a.quotes) ? a.quotes : [])[Number(el.dataset.index)];
       if (!q) return;
       if (action === 'copy-en') {
-        copyText(String(q.en || ''), '已复制英文原文');
+        if (!q.en) {
+          copyText(String(q.zh || ''), '已复制中文原文');
+        } else {
+          copyText(String(q.en || ''), '已复制英文原文');
+        }
       } else {
         var zhLabel = '中文译文';
         var txt = '英文原文：\n' + (q.en || '') + '\n\n' + zhLabel + '：\n' + (q.zh || '') + '\n\n出处：' + (q.ref || '');
