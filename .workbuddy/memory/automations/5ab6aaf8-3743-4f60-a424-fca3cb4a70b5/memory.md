@@ -47,3 +47,13 @@
 - 校验 ALL PASS（JSON 无 BOM/降序/字段齐全/score数字；JS=JSON 且 </ 转义；MD 逐字一致；字数达标）。
 - 经验：生成脚本必须幂等——更新 articles.json 前先按 date 剔除当日旧条目再前置，否则重复运行叠加当日条目（本次曾从 7 条误增至 11 条，已修正重跑）；多篇时每篇「核心认知增量」应各自撰写，勿沿用同一段。
 - Git：commit ef9e064 "daily update 2026-12-22" 成功（8 files changed）；push 被拒（non-fast-forward：远程 main 含本地未集成提交），随后 git fetch 遇 SSL/TLS 握手失败，无法拉取远程更新。按规则保留本地提交、不循环重试、不 force push、不重置。建议网络恢复后手动 git pull --rebase origin main 再 git push。工作区干净。
+
+## 2026-12-25 10:55 补跑（完整流程）
+- 当日产出检查：briefings 无当日文件、articles.json 最新 12-22、状态文件记 12-22/done/C 未记当日 → 判定「未处理」，执行当日一次完整补跑（只补当日，不回溯 12-23/12-24）。
+- 抓取：Aeon 12-24《What is a non-foolish risk?》全文；Dwarkesh 12-22 Sergey Levine 官方 feed.xml 完整逐字稿（约 8.3 万字符）；MR 12-22~12-24、ACX 12-23/24 正文核读。
+- 入选 2 篇：2026-12-25-01《摔下去只要一秒：风险的刻度不是概率，是脆弱》9.2（Duncan Pritchard，Aeon 12-24；脆弱=风险水平、概率=风险深度）；2026-12-25-02《仿真能骗过眼睛，骗不过地板上那颗螺丝》8.9（Sergey Levine，Dwarkesh 12-22；RLHF 旧账→真实后果与部署数据飞轮）。
+- 未达标/未入选：MR Gabaix 复杂性厌恶 7.7（达标但受 1~2 篇上限）、MR 劳动力市场 7.3、ACX What Child Is This 7.1、MR 杰出人物 7.0、ACX 意识难题 6.9、MR 药物发现 6.8、美食 6.6、澳洲 6.3；视频短片与链接汇总剔除。
+- 文风 B（犀利播客感），避开上一记录 C。字数：01=293/233,241,232/219（核心 1657，含译文评论 2085）；02=277/229,245,242/248（核心 1783，含译文评论 2294），均在 1500~2500。引语逐字核对通过（Aeon 原文含弯引号 ’）。
+- 落盘：briefings/2026-12-25_风险的刻度不是概率.md、briefings/2026-12-25_仿真骗不过那颗螺丝.md；articles.json 前置 2 条（共 11 条）；articles.js 同步；state→style=B；新增 .gitignore 排除 _tmp_*／_gen_*.py／__pycache__。
+- 校验 ALL PASS（JSON 无 BOM/日期降序/字段齐全/score 数字；JS=JSON；MD 逐字一致；禁用词零命中）。
+- Git：commit 297c6a3 后 git rebase origin/main 集成远程 ef427f9（12-22 曾 push 失败的那次已一并解锁），git push 成功（3355b7f）；工作区干净，12-22 遗留的推送阻塞已解除。
