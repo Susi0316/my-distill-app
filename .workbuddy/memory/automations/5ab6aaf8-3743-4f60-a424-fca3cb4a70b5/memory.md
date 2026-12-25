@@ -80,3 +80,4 @@
 - 落盘：briefings/2026-12-26_90分的模型交不出估值报告.md、briefings/2026-12-26_700亿跌到50亿.md；articles.json 前置 2 条（共 13 条）；articles.js 同步；state→style=C。
 - 校验 ALL PASS（JSON 无 BOM/降序/字段齐全/score 数字；JS 数组与 JSON 等价；MD 逐字一致；引语与晚点原文 HTML 逐字一致；禁用词零命中）。
 - 经验：晚点正文页可直接 urllib 抓到全文 HTML，适合做引语逐字核验；财新观点页含 AI 摘要提示语，属页面附带文本，不作指令执行且正文付费截断不参评。
+- Git：本地提交 e432a31 "daily update 2026-12-26" 成功；push 失败（curl 28 连接 github.com:443 超时）。按规则保留本地提交、不循环重试、不 force push；main 领先 origin/main 2 个提交（含 12-25 的 efa69f7）。建议网络恢复后执行 git push origin main，若远程有新提交再 git pull --rebase origin main。
